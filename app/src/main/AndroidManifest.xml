@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <permission
+        android:name="dev.finall.signaldigest.permission.TRIGGER_CAPTURE"
+        android:protectionLevel="signature" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <package android:name="com.twitter.android" />
+        <package android:name="com.xingin.xhs" />
+        <package android:name="com.github.zly2006.zhplus" />
+        <package android:name="com.coolapk.market" />
+        <package android:name="com.aritxonly.bdfun" />
+        <package android:name="tv.danmaku.bili" />
+        <package android:name="com.bilibili.app.in" />
+        <package android:name="uz.unnarsx.cherrygram" />
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.tencent.wework" />
+        <package android:name="com.microsoft.emmx" />
+    </queries>
+
+    <application
+        android:name=".SignalDigestApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_main"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_main"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SignalDigest">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".capture.CaptureTriggerActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_trigger"
+            android:label="@string/trigger_name"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:roundIcon="@drawable/ic_launcher_trigger"
+            android:taskAffinity=""
+            android:theme="@style/Theme.SignalDigest.Translucent">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".capture.CaptureTriggerReceiver"
+            android:exported="true"
+            android:permission="dev.finall.signaldigest.permission.TRIGGER_CAPTURE">
+            <intent-filter>
+                <action android:name="dev.finall.signaldigest.ACTION_AI_KEY_CAPTURE" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".capture.DigestAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SignalDigest</string>
+    <string name="trigger_name">一键瞬摘</string>
+    <string name="accessibility_service_label">SignalDigest 瞬摘捕获服务</string>
+    <string name="accessibility_service_description">用于在按下物理 AI 键或点击触发后，无感抓取当前屏幕视图树与截图并由本地 AI 提炼为精简阅读笔记。仅在用户主动触发时捕获，不后台上传。</string>
+</resources>
