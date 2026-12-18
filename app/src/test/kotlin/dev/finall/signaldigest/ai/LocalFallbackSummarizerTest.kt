@@ -30,7 +30,6 @@ class LocalFallbackSummarizerTest {
 
         val res = LocalFallbackSummarizer.summarize(item)
         assertEquals("HyperOS 无线调试工具实测", res.title)
-        assertTrue(res.caveats.any { it.contains("注意") })
         assertTrue(res.entities.any { it.type == EntityType.COMMAND && it.value.contains("adb shell") })
         assertTrue(res.entities.any { it.type == EntityType.REPO && it.label == "octocat/Hello-World" })
         assertTrue(res.entities.any { it.type == EntityType.PACKAGE && it.value == "dev.finall.rearcardbridge" })
@@ -40,13 +39,12 @@ class LocalFallbackSummarizerTest {
             title = res.title,
             summaryOneLiner = res.oneLiner,
             keyPoints = res.keyPoints,
-            caveats = res.caveats,
             entities = res.entities,
             tags = res.tags,
         )
         val md = DigestMarkdownExporter.formatSingle(enriched)
         assertTrue(md.contains("# HyperOS 无线调试工具实测"))
-        assertTrue(md.contains("## 避坑与限制"))
+        assertTrue(!md.contains("避坑"))
         assertTrue(md.contains("adb shell dumpsys usagestats"))
 
         val dailyMd = LocalFallbackSummarizer.buildLocalDailyDigest("2026-12-16", listOf(enriched))

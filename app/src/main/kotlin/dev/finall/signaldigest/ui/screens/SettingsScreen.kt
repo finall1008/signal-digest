@@ -273,8 +273,8 @@ fun SettingsScreen(
                         onCheckedChange = { onUpdateSettings(settings.copy(attachScreenshot = it)) },
                     )
                     TeakSettingsSwitchRow(
-                        title = "GitHub 仓库自动拉取 README",
-                        description = "识别到 github.com 链接时自动抓取公开介绍与 README 节选",
+                        title = "外链与 GitHub 自动拉取正文",
+                        description = "识别到文章链接或 GitHub 仓库时，后台自动抓取正文或 README 补全内容",
                         checked = settings.enableGithubEnrich,
                         onCheckedChange = { onUpdateSettings(settings.copy(enableGithubEnrich = it)) },
                     )
@@ -295,7 +295,7 @@ fun SettingsScreen(
                         onClick = onTriggerDelayedTest,
                     )
                     TeakSettingsActionRow(
-                        title = "注入演示卡片（技术 + 出行避坑）",
+                        title = "注入演示卡片（技术 + 出行攻略）",
                         onClick = onInjectSamples,
                     )
                     TeakSettingsActionRow(

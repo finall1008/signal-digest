@@ -7,7 +7,7 @@ import dev.finall.signaldigest.model.EntityType
 
 /**
  * Deterministic zero-config local summarizer used when no external AI API key is configured.
- * Extracts clean title, key points, commands, packages, GitHub repos, and caveats locally.
+ * Extracts clean title, key points, commands, packages, and GitHub repos locally.
  */
 object LocalFallbackSummarizer {
 
@@ -17,7 +17,6 @@ object LocalFallbackSummarizer {
     )
     private val packageRegex = Regex("""\b(?:com|org|io|dev|top|cn|me|tv|uz)\.[a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+){1,4}\b""")
     private val priceRegex = Regex("""(?:¥|￥|\$|RMB\s*)\d+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?\s*(?:元|块)""")
-    private val caveatKeywords = listOf("注意", "避坑", "不支持", "需", "前提", "失败", "限制", "警告", "报错", "权限")
 
     fun summarize(item: CaptureItem): AiSummaryResult {
         val lines = item.rawText
@@ -56,11 +55,6 @@ object LocalFallbackSummarizer {
                     emptyList()
                 }
             }
-
-        val caveats = lines
-            .filter { line -> caveatKeywords.any { kw -> line.contains(kw) } }
-            .take(3)
-            .map { it.take(80) }
 
         val entities = mutableListOf<CaptureEntity>()
         repos.take(3).forEach { slug ->
@@ -116,7 +110,6 @@ object LocalFallbackSummarizer {
             title = title,
             oneLiner = oneLiner,
             keyPoints = keyPoints,
-            caveats = caveats,
             entities = entities.distinctBy { it.value },
             tags = tags,
         )
@@ -141,9 +134,6 @@ object LocalFallbackSummarizer {
                     }
                     item.keyPoints.take(3).forEach { kp ->
                         appendLine("- $kp")
-                    }
-                    item.caveats.take(2).forEach { cv ->
-                        appendLine("- **避坑**：$cv")
                     }
                     item.entities.take(3).forEach { ent ->
                         appendLine("- [${ent.type.label}] `${ent.value}`")
@@ -172,9 +162,6 @@ object LocalFallbackSummarizer {
                     }
                     item.keyPoints.take(3).forEach { kp ->
                         appendLine("- $kp")
-                    }
-                    item.caveats.take(2).forEach { cv ->
-                        appendLine("- **避坑**：$cv")
                     }
                     item.entities.take(3).forEach { ent ->
                         appendLine("- [${ent.type.label}] `${ent.value}`")

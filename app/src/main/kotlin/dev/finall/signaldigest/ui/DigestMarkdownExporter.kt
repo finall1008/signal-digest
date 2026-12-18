@@ -29,11 +29,6 @@ object DigestMarkdownExporter {
             appendLine("## 核心要点")
             item.keyPoints.forEach { appendLine("- $it") }
         }
-        if (item.caveats.isNotEmpty()) {
-            appendLine()
-            appendLine("## 避坑与限制")
-            item.caveats.forEach { appendLine("- $it") }
-        }
         if (item.entities.isNotEmpty()) {
             appendLine()
             appendLine("## 关键链接与命令")

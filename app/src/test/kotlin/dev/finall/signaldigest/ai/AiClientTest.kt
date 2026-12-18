@@ -26,7 +26,7 @@ class AiClientTest {
                   "choices": [
                     {
                       "message": {
-                        "content": "{\"title\":\"测试标题\",\"one_liner\":\"核心结论\",\"key_points\":[\"第一点\"],\"caveats\":[],\"entities\":[],\"tags\":[\"技术\"]}"
+                        "content": "{\"title\":\"测试标题\",\"one_liner\":\"核心结论\",\"key_points\":[\"第一点\"],\"entities\":[],\"tags\":[\"技术\"]}"
                       }
                     }
                   ]
@@ -89,7 +89,7 @@ class AiClientTest {
                       "content": {
                         "parts": [
                           {
-                            "text": "{\"title\":\"Gemini摘录\",\"one_liner\":\"成功调用Gemini格式\",\"key_points\":[\"支持inline_data\"],\"caveats\":[],\"entities\":[],\"tags\":[\"Gemini\"]}"
+                            "text": "{\"title\":\"Gemini摘录\",\"one_liner\":\"成功调用Gemini格式\",\"key_points\":[\"支持inline_data\"],\"entities\":[],\"tags\":[\"Gemini\"]}"
                           }
                         ]
                       }
@@ -228,7 +228,7 @@ class AiClientTest {
                 MockResponse()
                     .setResponseCode(200)
                     .setBody(
-                        """{"choices":[{"message":{"content":"{\"title\":\"降级成功\",\"one_liner\":\"去掉response_format后成功\",\"key_points\":[\"兼容模型\"],\"caveats\":[],\"entities\":[],\"tags\":[\"OpenCode\"]}"}}]}""",
+                        """{"choices":[{"message":{"content":"{\"title\":\"降级成功\",\"one_liner\":\"去掉response_format后成功\",\"key_points\":[\"兼容模型\"],\"entities\":[],\"tags\":[\"OpenCode\"]}"}}]}""",
                     ),
             )
 

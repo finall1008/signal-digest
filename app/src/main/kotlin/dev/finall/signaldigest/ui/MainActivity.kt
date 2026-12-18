@@ -350,7 +350,6 @@ class MainActivity : ComponentActivity() {
                 "使用 TYPE_ACCESSIBILITY_OVERLAY 可免悬浮窗权限弹补抓胶囊",
                 "结合本地 FTS4 与 LIKE 联合查询解决中文短词检索",
             ),
-            caveats = listOf("连续截屏需间隔 >= 1000ms，否则系统返回限流错误码"),
             entities = listOf(
                 CaptureEntity(EntityType.REPO, "octocat/Hello-World", "https://github.com/octocat/Hello-World"),
                 CaptureEntity(EntityType.COMMAND, "调试命令", "adb shell dumpsys usagestats"),
@@ -369,17 +368,16 @@ class MainActivity : ComponentActivity() {
             sourceCategory = SourceCategory.SOCIAL_GUIDE,
             rawText = "东京新干线 EX App 选 E 座能看到富士山，特大行李超过 160cm 必须提前预约末排席位，否则补票 1000 日元",
             status = CaptureStatus.DONE,
-            title = "东海道新干线选座与大件行李避坑",
+            title = "东海道新干线选座与大件行李攻略",
             summaryOneLiner = "去大阪选 E 座看富士山，超 160cm 行李务必免费预留末排席",
             keyPoints = listOf(
                 "普通车厢 3+2 排布中 E 座靠富士山一侧",
                 "三边之和 161-250cm 行李需通过 SmartEX 免费勾选特大行李席",
             ),
-            caveats = listOf("未预约强行携带特大行李上车会被加收 1000 日元手续费"),
             entities = listOf(
                 CaptureEntity(EntityType.PRICE, "未预约加收", "1000日元"),
             ),
-            tags = listOf("出行", "新干线", "避坑"),
+            tags = listOf("出行", "新干线", "攻略"),
             aiModel = "本地演示样例",
             isStarred = true,
         )

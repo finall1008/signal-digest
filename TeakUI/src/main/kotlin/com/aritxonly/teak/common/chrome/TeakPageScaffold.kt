@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -239,6 +240,8 @@ fun TeakTopBar(
     barBlurFraction: Float = 1f,
     /** 聊天等没有折叠标题的页面可固定顶栏材质强度。 */
     topBarMaterialProgress: Float? = null,
+    titleStartPadding: Dp = 64.dp,
+    titleEndPadding: Dp = 64.dp,
 ) {
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val animatedShown = rememberManualProgress(
@@ -265,7 +268,7 @@ fun TeakTopBar(
                     .matchParentSize()
                     .background(MiuixTheme.colorScheme.surfaceContainer.copy(alpha = 0.62f)),
             )
-            SmallTitleText(title, statusBarTop, 1f)
+            SmallTitleText(title, statusBarTop, 1f, titleStartPadding, titleEndPadding)
         } else {
             Box(
                 modifier = Modifier
@@ -273,31 +276,46 @@ fun TeakTopBar(
                     .graphicsLayer { alpha = barBlurFraction.coerceIn(0f, 1f) }
                     .teakProgressiveBarBlur(),
             )
-            SmallTitleText(title, statusBarTop, shown)
+            SmallTitleText(title, statusBarTop, shown, titleStartPadding, titleEndPadding)
         }
     }
 }
 
 /** 顶栏居中小标题；[reveal] 同时控制淡入与上移，0 时不参与布局/绘制。 */
 @Composable
-private fun BoxScope.SmallTitleText(text: String, statusBarTop: Dp, reveal: Float) {
+private fun BoxScope.SmallTitleText(
+    text: String,
+    statusBarTop: Dp,
+    reveal: Float,
+    startPadding: Dp = 64.dp,
+    endPadding: Dp = 64.dp,
+) {
     val shown = reveal.coerceIn(0f, 1f)
     if (shown <= 0.001f) return
-    Text(
-        text = text,
-        color = MaterialTheme.colorScheme.onSurface,
-        fontSize = if (isCompactPortraitTopBar()) TeakChromeDefaults.CompactSmallTitleFontSize else TeakChromeDefaults.SmallTitleFontSize,
-        fontWeight = FontWeight.Medium,
+    Box(
         modifier = Modifier
+            .fillMaxWidth()
             .align(Alignment.Center)
-            .padding(top = statusBarTop)
-            .offset(y = -TeakChromeDefaults.SmallTitleLift)
-            .graphicsLayer {
-                alpha = shown
-                translationY = (1f - shown) * TeakChromeDefaults.SmallTitleRise.toPx()
-            }
-            .blur(TeakChromeDefaults.SmallTitleBlurRadius * (1f - shown)),
-    )
+            .padding(start = startPadding, end = endPadding, top = statusBarTop)
+            .offset(y = -TeakChromeDefaults.SmallTitleLift),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = if (isCompactPortraitTopBar()) TeakChromeDefaults.CompactSmallTitleFontSize else TeakChromeDefaults.SmallTitleFontSize,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .graphicsLayer {
+                    alpha = shown
+                    translationY = (1f - shown) * TeakChromeDefaults.SmallTitleRise.toPx()
+                }
+                .blur(TeakChromeDefaults.SmallTitleBlurRadius * (1f - shown)),
+        )
+    }
 }
 
 /**
@@ -515,6 +533,8 @@ fun TeakPageScaffold(
     searchTitle: String? = null,
     /** 搜索页 chrome 是否已接管（1 = 已落定）：只在落定后读折叠进度，避免进场闪一下小标题。 */
     searchTitleProgress: Float = 0f,
+    titleStartPadding: Dp = 64.dp,
+    titleEndPadding: Dp = 64.dp,
     content: @Composable () -> Unit,
 ) {
     val wide = isWideFoldTopBar()
@@ -613,6 +633,8 @@ fun TeakPageScaffold(
                                         title = title,
                                         collapse = pageState.collapse,
                                         titleAlwaysVisible = titleAlwaysVisible,
+                                        titleStartPadding = titleStartPadding,
+                                        titleEndPadding = titleEndPadding,
                                         modifier = Modifier.searchChromeMotion(incoming = false),
                                     )
                                 },
@@ -634,6 +656,8 @@ fun TeakPageScaffold(
                                 title = title,
                                 collapse = pageState.collapse,
                                 titleAlwaysVisible = titleAlwaysVisible,
+                                titleStartPadding = titleStartPadding,
+                                titleEndPadding = titleEndPadding,
                                 modifier = Modifier.searchChromeMotion(incoming = false),
                             )
                         }

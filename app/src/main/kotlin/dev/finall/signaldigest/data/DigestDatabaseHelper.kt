@@ -95,7 +95,7 @@ class DigestDatabaseHelper(context: Context) :
                 put("title", item.title)
                 put("summary_one_liner", item.summaryOneLiner)
                 put("key_points", json.encodeToString(item.keyPoints))
-                put("caveats", json.encodeToString(item.caveats))
+                put("caveats", "[]")
                 put("entities", json.encodeToString(item.entities))
                 put("tags", json.encodeToString(item.tags))
                 put("ai_model", item.aiModel)
@@ -295,7 +295,6 @@ class DigestDatabaseHelper(context: Context) :
             title = c.getString(c.getColumnIndexOrThrow("title")),
             summaryOneLiner = c.getString(c.getColumnIndexOrThrow("summary_one_liner")),
             keyPoints = decodeList(c.getString(c.getColumnIndexOrThrow("key_points"))),
-            caveats = decodeList(c.getString(c.getColumnIndexOrThrow("caveats"))),
             entities = decodeEntities(c.getString(c.getColumnIndexOrThrow("entities"))),
             tags = decodeList(c.getString(c.getColumnIndexOrThrow("tags"))),
             aiModel = c.getString(c.getColumnIndexOrThrow("ai_model")),

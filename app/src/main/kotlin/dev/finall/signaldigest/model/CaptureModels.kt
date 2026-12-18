@@ -57,7 +57,6 @@ data class CaptureItem(
     val title: String = "",
     val summaryOneLiner: String = "",
     val keyPoints: List<String> = emptyList(),
-    val caveats: List<String> = emptyList(),
     val entities: List<CaptureEntity> = emptyList(),
     val tags: List<String> = emptyList(),
     val aiModel: String = "",

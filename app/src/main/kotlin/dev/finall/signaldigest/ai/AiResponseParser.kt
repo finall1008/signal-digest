@@ -9,7 +9,6 @@ data class AiSummaryResult(
     val title: String,
     val oneLiner: String,
     val keyPoints: List<String>,
-    val caveats: List<String>,
     val entities: List<CaptureEntity>,
     val tags: List<String>,
 )
@@ -26,7 +25,6 @@ object AiResponseParser {
         val title = obj.optString("title", "").trim()
         val oneLiner = obj.optString("one_liner", "").trim()
         val keyPoints = readStringArray(obj.optJSONArray("key_points")).take(6)
-        val caveats = readStringArray(obj.optJSONArray("caveats")).take(5)
         val tags = readStringArray(obj.optJSONArray("tags"))
             .map { it.removePrefix("#").trim() }
             .filter { it.isNotEmpty() }
@@ -58,7 +56,6 @@ object AiResponseParser {
             title = title.ifBlank { oneLiner.take(22) },
             oneLiner = oneLiner,
             keyPoints = keyPoints,
-            caveats = caveats,
             entities = entities.distinctBy { it.value },
             tags = tags,
         )

@@ -298,18 +298,7 @@ fun DigestCard(
             }
         }
 
-        // 3. Caveat strip (only when present, subdued amber tint)
-        if (item.caveats.isNotEmpty()) {
-            Text(
-                text = "注意 · ${item.caveats.first()}",
-                fontSize = 12.sp,
-                color = if (isDark) Color(0xFFFBBF24) else Color(0xFFB45309),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        // 4. Quick-copy entity chips (max 2)
+        // 3. Quick-copy entity chips (max 2)
         if (item.entities.isNotEmpty()) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

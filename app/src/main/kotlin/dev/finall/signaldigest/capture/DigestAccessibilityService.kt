@@ -101,7 +101,8 @@ class DigestAccessibilityService : AccessibilityService() {
     ) {
         mainHandler.post {
             val (pkg, snapshots) = collectActiveScreenSnapshots()
-            val extracted = ViewTreeExtractor.extract(snapshots)
+            val screenWidth = resources.displayMetrics.widthPixels
+            val extracted = ViewTreeExtractor.extract(snapshots, screenWidth = screenWidth)
 
             runCatching {
                 takeScreenshot(
@@ -200,7 +201,7 @@ class DigestAccessibilityService : AccessibilityService() {
 
         val snapshots = mutableListOf<NodeSnapshot>()
         if (targetRoot != null) {
-            traverseNode(targetRoot, snapshots, depth = 0)
+            traverseNode(targetRoot, snapshots, depth = 0, inScrollableContainer = false)
         }
         return pkg to snapshots
     }
@@ -209,10 +210,13 @@ class DigestAccessibilityService : AccessibilityService() {
         node: AccessibilityNodeInfo,
         out: MutableList<NodeSnapshot>,
         depth: Int,
+        inScrollableContainer: Boolean,
     ) {
-        if (depth > 40 || out.size >= 800) return
+        if (depth > MAX_TRAVERSE_DEPTH || out.size >= MAX_TRAVERSE_NODES) return
         val rect = Rect()
         node.getBoundsInScreen(rect)
+        val className = node.className?.toString()
+        val nextInScrollable = inScrollableContainer || isVerticalContentContainer(node, className)
         val text = node.text?.toString()
         val desc = node.contentDescription?.toString()
         if (!text.isNullOrBlank() || !desc.isNullOrBlank()) {
@@ -220,19 +224,42 @@ class DigestAccessibilityService : AccessibilityService() {
                 NodeSnapshot(
                     text = text,
                     contentDescription = desc,
-                    className = node.className?.toString(),
+                    className = className,
                     top = rect.top,
                     left = rect.left,
+                    right = rect.right,
+                    bottom = rect.bottom,
                     visibleToUser = node.isVisibleToUser,
+                    isClickable = node.isClickable,
+                    inScrollableContainer = nextInScrollable,
+                    viewIdResourceName = node.viewIdResourceName,
                 ),
             )
         }
         val childCount = node.childCount
         for (i in 0 until childCount) {
             val child = node.getChild(i) ?: continue
-            traverseNode(child, out, depth + 1)
-            if (out.size >= 800) break
+            traverseNode(child, out, depth + 1, nextInScrollable)
+            if (out.size >= MAX_TRAVERSE_NODES) break
         }
+    }
+
+    private fun isVerticalContentContainer(node: AccessibilityNodeInfo, className: String?): Boolean {
+        val cls = className.orEmpty()
+        if (cls.contains("ViewPager", ignoreCase = true) ||
+            cls.contains("HorizontalScrollView", ignoreCase = true) ||
+            cls.contains("TabLayout", ignoreCase = true)
+        ) {
+            return false
+        }
+        if (cls.contains("WebView", ignoreCase = true) ||
+            cls.contains("ScrollView", ignoreCase = true) ||
+            cls.contains("RecyclerView", ignoreCase = true) ||
+            cls.contains("ListView", ignoreCase = true)
+        ) {
+            return true
+        }
+        return node.isScrollable
     }
 
     private fun writeResizedJpeg(source: Bitmap, outFile: File): String? {
@@ -259,6 +286,8 @@ class DigestAccessibilityService : AccessibilityService() {
 
     companion object {
         private const val TAG = "DigestA11yService"
+        private const val MAX_TRAVERSE_DEPTH = 64
+        private const val MAX_TRAVERSE_NODES = 2500
 
         @Volatile
         var instance: DigestAccessibilityService? = null

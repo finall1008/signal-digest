@@ -128,6 +128,8 @@ fun DetailScreen(
             onBack = onBack,
             showBackButton = true,
             pageState = pageState,
+            titleStartPadding = 64.dp,
+            titleEndPadding = 114.dp,
             topBarActions = {
                 TeakTopGlassButton(onClick = onToggleStar) {
                     Glyph(
@@ -285,42 +287,7 @@ fun DetailScreen(
                     }
                 }
 
-                // 3. Caveats
-                if (item.caveats.isNotEmpty()) {
-                    item(key = "caveats") {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .clip(DigestCardShape)
-                                .background(if (isDark) Color(0xFF282012) else Color(0xFFFFFBEB))
-                                .border(
-                                    0.5.dp,
-                                    if (isDark) Color(0xFF6B4C15) else Color(0xFFFDE68A),
-                                    DigestCardShape,
-                                )
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                text = "避坑与前提条件",
-                                fontSize = 14.5.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (isDark) Color(0xFFFCD34D) else Color(0xFFB45309),
-                            )
-                            item.caveats.forEach { caveat ->
-                                Text(
-                                    text = "• $caveat",
-                                    fontSize = 13.5.sp,
-                                    lineHeight = 20.sp,
-                                    color = if (isDark) Color(0xFFFDE68A) else Color(0xFF78350F),
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // 4. Entities (links, commands, repos, packages)
+                // 3. Entities (links, commands, repos, packages)
                 if (item.entities.isNotEmpty()) {
                     item(key = "entities") {
                         Box(modifier = Modifier.padding(horizontal = 16.dp)) {
